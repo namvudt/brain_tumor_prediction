@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Prediction Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; margin: 2rem; }
+      .card { max-width: 720px; margin: auto; padding: 1.5rem; border: 1px solid #ddd; border-radius: 16px; }
+      img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid #eee; }
+      .pill { display: inline-block; padding: .25rem .6rem; border-radius: 999px; border: 1px solid #ccc; margin-left: .5rem; }
+      a { text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>Result: {{ label }} <span class="pill">{{ conf_pct }}% confidence</span></h2>
+      <p>Raw probability (model sigmoid output): <b>{{ prob }}</b> (device: {{ device }})</p>
+      <img src="{{ url_for('static', filename='../' + image_path) }}" alt="Uploaded image">
+      <p><a href="{{ url_for('index') }}">&larr; Try another image</a></p>
+    </div>
+  </body>
+</html>
